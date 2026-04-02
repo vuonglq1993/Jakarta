@@ -16,11 +16,11 @@
     </properties>
 
     <dependencies>
-        <!-- JAX-WS client runtime -->
+        <!-- JAX-WS client runtime (4.x = jakarta.* namespace) -->
         <dependency>
             <groupId>com.sun.xml.ws</groupId>
             <artifactId>jaxws-rt</artifactId>
-            <version>2.3.5</version>
+            <version>4.0.2</version>
         </dependency>
 
         <!-- Servlet + JSP -->
@@ -40,6 +40,25 @@
 
     <build>
         <plugins>
+            <!-- Generate client stub từ WSDL -->
+            <plugin>
+                <groupId>com.sun.xml.ws</groupId>
+                <artifactId>jaxws-maven-plugin</artifactId>
+                <version>4.0.2</version>
+                <executions>
+                    <execution>
+                        <goals><goal>wsimport</goal></goals>
+                        <configuration>
+                            <wsdlUrls>
+                                <wsdlUrl>http://localhost:8080/EmployeeWebService/EmployeeService?wsdl</wsdlUrl>
+                            </wsdlUrls>
+                            <packageName>com.fpt.ws</packageName>
+                            <keep>true</keep>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>

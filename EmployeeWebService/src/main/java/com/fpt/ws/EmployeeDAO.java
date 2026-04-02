@@ -11,7 +11,6 @@ import java.util.List;
 public class EmployeeDAO {
 
     private static final Dotenv dotenv   = Dotenv.configure()
-                                                  .directory(System.getProperty("user.dir"))
                                                   .ignoreIfMissing()
                                                   .load();
 
