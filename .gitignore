@@ -1,0 +1,33 @@
+# Compiled output
+target/
+*.class
+*.war
+*.jar
+*.ear
+
+# IDE files
+.idea/
+*.iml
+.netbeans/
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+build/
+.nb-gradle/
+
+
+# Maven
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment / secrets
+*.env
+*.claude
